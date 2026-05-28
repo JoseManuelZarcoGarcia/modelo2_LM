@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<form action="">
+		<label>Asignatura del examen<input type="text" id="asignatura"></label><br>
+		<label>Descripcion del examen<textarea id="descripcion"></textarea></label><br>
+		<label>Duracion del examen<input type="text" id="duracion"
+			placeholder="duracion en minutos"></label><br> <label>Fecha
+			del examen<input type="date" id="fecha">
+		</label><br>
+		<button onclick="agregarExamen()">Guardar</button>
+	</form><br><br>
+
+	<table class="mi-tabla">
+		<caption>Examenes</caption>
+		<thead>
+			<tr>
+				<td>Asignatura</td>
+				<td>Descripcion</td>
+				<td>Duracion</td>
+				<td>Fecha</td>
+				<td>Aprobados</td>
+				<td>Suspensos</td>
+				<td>Acciones</td>
+			</tr>
+		</thead>
+		<tbody id="cuerpoTabla">
+		</tbody>
+	</table>
+
+	<script type="module" src="scripts.js"></script>
+</body>
+</html>
