@@ -57,7 +57,7 @@ function agregarExamen() {
 	const asignatura = document.getElementById("asignatura").value;
 	const descripcion = document.getElementById("descripcion").value;
 	const duracion = document.getElementById("duracion").value;
-	const fecha = new date(document.getElementById("fecha").value);
+	const fecha = new Date(document.getElementById("fecha").value);
 
 	const nuevoExamen = new examenes(asignatura, descripcion, duracion, fecha);
 	listaExamenes.push(nuevoExamen);
@@ -92,18 +92,63 @@ function escribirTablaExamenes() {
 		//botones
 		const celdaBotones = document.createElement("td");
 
-		const btnRenovar = document.createElement('button');
+		const btnModificarSuspensos = document.createElement('button');
+		btnModificarSuspensos.innerText = "Mod.Suspensos";
+		btnModificarSuspensos.dataset.index = listaExamenes.indexOf(examene); // Uso de dataset para identificar la mascota
+		//btnModificarSuspensos.addEventListener('click', function(e) {
+			//listaExamenes[e.target.dataset.index].actualizarRevision();
+			//filtro(opcion);
+
+		//});
+		celdaBotones.appendChild(btnModificarSuspensos);
+		
+		const btnModificarAprobados = document.createElement('button');
+		btnModificarAprobados.innerText = "Mod.Aprovados";
+		btnModificarAprobados.dataset.index = listaExamenes.indexOf(examene); // Uso de dataset para identificar la mascota
+		//btnModificarAprobados.addEventListener('click', function(e) {
+			//listaExamenes[e.target.dataset.index].actualizarRevision();
+			//filtro(opcion);
+
+		//});
+		celdaBotones.appendChild(btnModificarAprobados);
+		
+		const btnEliminar = document.createElement('button');
+		btnEliminar.innerText = "Eliminar";
+		btnEliminar.dataset.index = listaExamenes.indexOf(examene); // Uso de dataset para identificar la mascota
+		//btnEliminar.addEventListener('click', function(e) {
+			//listaExamenes[e.target.dataset.index].actualizarRevision();
+			//filtro(opcion);
+
+		//});
+		celdaBotones.appendChild(btnEliminar);
+
+
+/**
+// 5. Celda de Acciones 
+		const tdAcciones = document.createElement('td');
+	    // Botón Renovar
+	    const btnRenovar = document.createElement('button');
 		btnRenovar.innerText = "Renovar [Rev]";
 		btnRenovar.dataset.index = listaMascotas.indexOf(mascota); // Uso de dataset para identificar la mascota
-		btnRenovar.addEventListener('click', function(e) {
+		btnRenovar.addEventListener('click', function(e){
 			listaMascotas[e.target.dataset.index].actualizarRevision();
 			filtro(opcion);
 
 		});
 		tdAcciones.appendChild(btnRenovar);
+	    // Botón Eliminar
+	    const btnEliminar = document.createElement('button');
+	    btnEliminar.innerText = "Eliminar [X]";
+		btnEliminar.dataset.index = listaMascotas.indexOf(mascota); // Uso de dataset para identificar la mascota
+		btnEliminar.addEventListener('click', function(e){
+				listaMascotas.splice(e.target.dataset.index,1);
+				filtro(opcion);
+			});
+		tdAcciones.appendChild(btnEliminar);
+	    fila.appendChild(tdAcciones);
+ */
 
-
-		linea.appendChild(tdAcciones);
+		linea.appendChild(celdaBotones);
 		cuerpoTabla.appendChild(linea);
 	})
 }
